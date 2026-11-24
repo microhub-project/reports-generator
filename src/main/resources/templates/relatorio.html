@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Relatório de Desempenho Mensal</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 1.5cm;
+
+            @bottom-right {
+                content: "Página " counter(page) " de " counter(pages);
+                font-family: Helvetica, Arial, sans-serif;
+                font-size: 9px;
+                color: #888888;
+            }
+        }
+
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 11px;
+        }
+
+        h1 {
+            color: #1f3864;
+        }
+
+        .nomeEmpresa {
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .subtitulo {
+            color: #888888;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background-color: #1f3864;
+            color: #ffffff;
+            text-align: left;
+            padding: 6px;
+        }
+
+        td {
+            border: 1px solid #cccccc;
+            padding: 6px;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f2f2f2;
+        }
+
+        .numero {
+            text-align: right;
+        }
+
+        .total {
+            text-align: right;
+            font-weight: bold;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1 class="nomeEmpresa" th:text="'Relatório ' + ${nomeEmp}">
+    Relatório LonLon Ranch
+</h1>
+<p class="subtitulo" th:text="'Gerado em ' + ${#temporals.format(dataGeracao, 'dd/MM/yyyy')}">
+    Gerado em 26/09/2023
+</p>
+<br></br>
+<h1>
+    Funcionários
+</h1>
+<table>
+    <thead>
+    <tr>
+        <th>Nome</th>
+        <th class="numero">Alertas resolvidos</th>
+        <th>Tempo médio de resolução</th>
+        <th>Resolução mais curta</th>
+        <th>Resolução mais longa</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="usuario : ${usuarios}">
+        <td th:text="${usuario.nome}">Thais Barbosa</td>
+        <td class="numero" th:text="${usuario.alertas_resolvidos}">12</td>
+        <td th:text="${usuario.mediaConvertido}">00:42</td>
+        <td th:text="${usuario.menorConvertido}">00:20</td>
+        <td th:text="${usuario.maiorConvertido}">01:20</td>
+    </tr>
+    </tbody>
+</table>
+<br></br>
+<h1>
+    Instancias
+</h1>
+<table>
+    <thead>
+    <tr>
+        <th>Nome</th>
+        <th class="numero">Tempo total Fora do Ar</th>
+        <th>Total de alertas</th>
+        <th>Alerta mais longo</th>
+        <th>Componente mais afetado</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="inst : ${instancias}">
+        <td th:text="${inst.nome}">Thais Barbosa</td>
+        <td class="numero" th:text="${inst.totalConvertido}">01:54</td>
+        <td class="numero" th:text="${inst.alertas}">42</td>
+        <td th:text="${inst.maiorConvertido}">00:20</td>
+        <td th:text="${inst.componente}">CPU</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
