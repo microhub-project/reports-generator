@@ -25,7 +25,7 @@ public class DAO {
                 "    CAST(ROUND(MAX(TIMESTAMPDIFF(SECOND, a.criado_em, a.data_hora_resolvido)) / 60) AS UNSIGNED) AS alertaMax\n" +
                 "    FROM microhub.alerta a\n" +
                 "    JOIN microhub.usuario u\n" +
-                "    ON u.uuid = a.resolvido_por\n" +
+                "    ON u.uuid = a.responsavel\n" +
                 "    AND u.empresa_uuid = a.empresa_uuid\n" +
                 "    WHERE a.empresa_uuid = UUID_TO_BIN(?)\n" +
                 "    AND u.deletado_em IS NULL\n" +
